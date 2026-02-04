@@ -1,0 +1,29 @@
+[project]
+name = "epstein-scraper"
+version = "0.1.0"
+description = "Crawls the DOJ Epstein Library and catalogs downloadable PDFs"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+    "supabase>=2.0",
+    "pydantic-settings>=2.0",
+    "python-dotenv>=1.0",
+    "click>=8.1",
+]
+
+[project.optional-dependencies]
+extract = [
+    "PyMuPDF>=1.24",
+    "pytesseract>=0.3",
+    "pdf2image>=1.16",
+    "Pillow>=10.0",
+]
+ner = [
+    "spacy>=3.7",
+    "anthropic>=0.40",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
